@@ -1,0 +1,19 @@
+{
+  "name": "Vibely",
+  "short_name": "Vibely",
+  "description": "Find your vibe with verified local connections.",
+  "start_url": "discover",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7f2",
+  "theme_color": "#fbf7f2",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icons/vibely-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

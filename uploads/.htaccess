@@ -1,0 +1,8 @@
+Options -Indexes -ExecCGI
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^chat(/|$) - [F,NC,L]
+</IfModule>
+<FilesMatch "(?i)^(?![a-z0-9_-]+\.(?:jpe?g|png|webp|m4a|mp4|aac|wav|ogg|opus|webm|mp3)$).+">
+    Require all denied
+</FilesMatch>

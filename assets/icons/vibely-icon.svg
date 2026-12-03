@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Neutral project icon">
+  <path fill="#e9efee" d="M0 0h512v512H0z"/>
+  <rect x="132" y="142" width="248" height="228" rx="46" fill="#273745"/>
+  <g fill="#e8efee">
+    <rect x="178" y="196" width="156" height="24" rx="12"/>
+    <rect x="178" y="244" width="103" height="24" rx="12"/>
+  </g>
+  <rect x="287" y="283" width="47" height="38" rx="13" fill="#8bb6ab"/>
+</svg>

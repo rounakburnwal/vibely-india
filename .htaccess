@@ -1,0 +1,63 @@
+Options -Indexes
+DirectoryIndex index.php
+
+ErrorDocument 403 "Forbidden"
+ErrorDocument 404 "Not Found"
+
+<IfModule mod_alias.c>
+    RedirectMatch 404 (?i)^/(?:[^/]+/)?(android-native|config|cron|database|includes|src|storage|tools|views|_checkpoints|_tmp)(?:/.*)?$
+    RedirectMatch 404 (?i)^/(?:[^/]+/)*uploads/+chat(?:/.*)?$
+    RedirectMatch 301 (?i)^/((?:[^/]+/)?)((privacy-policy|terms|community-guidelines|delete-account|support))\.php$ /$1$2
+</IfModule>
+
+<FilesMatch "(^\.|\.env$|composer\.(json|lock)$|package(-lock)?\.json$|.*\.(sql|zip|bak|backup|old|orig|log|ini|ya?ml|dist|config)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://secure.payu.in https://test.payu.in; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep PayU callback and native checkout routes reachable.
+    RewriteRule ^payments/payu/(success|failure|webhook)$ index.php?route=payments/payu/$1 [QSA,L]
+    RewriteRule ^payments/native/payu/checkout$ index.php?route=payments/native/payu/checkout [QSA,L]
+
+    # Block legacy query-string access to internal app/admin routes on the public domain.
+    RewriteCond %{QUERY_STRING} (^|&)route=(admin|admin-login|dashboard|users?|settings|reports?|logs|photos?|verification|support-requests|account-requests|appeals|moderation|security|admin-users|pre-join-leads?|pre-join-lead|payments?|payment|subscriptions?|subscription|login|signup|logout|profile-setup|discover|match|matches|chats|chat|likes|notifications|safety|messages-feed|verification-file)(&|$|/) [NC]
+    RewriteRule ^index\.php$ - [R=404,L]
+
+    # Let the admin panel folder handle its own routing and protections.
+    RewriteRule ^admin(/|$) - [L]
+
+    # Block private application folders from the public website.
+    RewriteRule ^(android-native|config|cron|database|includes|src|storage|tools|views|_checkpoints|_tmp)(/|$) - [F,NC,L]
+    RewriteRule ^uploads/+chat(/|$) - [F,NC,L]
+    RewriteRule ^api/(auth|chat|discover|likes|matches|premium|pre_join|profile|referrals|safety|support)\.php$ - [F,L]
+
+    # Block clean internal/admin route names from the public website.
+    RewriteRule ^(admin-login|dashboard|users?|settings|reports?|logs|photos?|verification|support-requests|account-requests|appeals|moderation|security|admin-users|pre-join-leads?|pre-join-lead|payments?|payment|subscriptions?|subscription|login|signup|logout|profile-setup|discover|match|matches|chats|chat|likes|notifications|safety|messages-feed|verification-file)(/|$) - [R=404,L]
+
+    # Allow public website root and direct public pages.
+    RewriteRule ^$ index.php [L]
+    RewriteRule ^index\.php$ - [L]
+    RewriteRule ^chat-media$ index.php [L]
+    RewriteRule ^(privacy-policy|terms|community-guidelines|delete-account|support)$ index.php?route=$1 [QSA,L]
+    RewriteRule ^(privacy-policy|terms|community-guidelines|delete-account|support)\.php$ - [L]
+
+    # Allow public assets, uploaded media, service worker, manifest, and Android API routes.
+    RewriteRule ^\.well-known/acme-challenge/ - [L]
+    RewriteRule ^(assets|uploads|api)(/|$) - [L]
+    RewriteRule ^(sw\.js|manifest\.webmanifest|robots\.txt|sitemap\.xml)$ - [L]
+
+    # Anything else on the public domain is not a public route.
+    RewriteRule ^ - [R=404,L]
+</IfModule>

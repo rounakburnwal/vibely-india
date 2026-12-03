@@ -1,0 +1,28 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(\.|.*\.(env|sql|log|bak|backup|zip|tar|gz|json|lock|ini|ya?ml)|composer\.(json|lock)|package(-lock)?\.json)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "no-referrer"
+    Header set Cache-Control "no-store"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^includes/ - [F,L]
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^/?$ index.php [L]
+    RewriteRule ^admin/?$ index.php [L]
+    RewriteRule ^(login|logout|users|user|reports|report|moderation|verification|photos|photo|profile-review|payments|payment|subscriptions|subscription|settings|logs|security|admin-users|pre-join-leads|pre-join-lead|support-chat|support-requests|support-request|account-requests|appeals)/?$ $1.php [QSA,L]
+    RewriteRule ^.*$ index.php [QSA,L]
+</IfModule>
