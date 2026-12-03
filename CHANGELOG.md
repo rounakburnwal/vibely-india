@@ -9,4 +9,4 @@
 - Kept the native app, public site, REST API, admin tools, schema and migration history.
 - Made chat photo and voice uploads private. Existing file references are served only through authenticated participant routes, with no-store responses and single byte-range support.
 - Updated Android's image and audio loading to use authenticated, redirect-disabled requests without persisting downloaded chat media.
-- Separated Vibely branding from the pending software license.
+- Adopted Apache 2.0 for the software and documented Vibely India branding rights separately.

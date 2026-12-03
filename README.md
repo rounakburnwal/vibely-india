@@ -34,6 +34,6 @@ Kotlin, Jetpack Compose, Retrofit, PHP 8.1+, PDO, MySQL-compatible SQL, JavaScri
 
 The example configuration is for local development only. Read the deployment limitations in [SECURITY.md](SECURITY.md) before enabling integrations or collecting real data.
 
-## License Status
+## License
 
-The project license is pending maintainer approval. [Vibely India branding rights](docs/BRANDING.md) are handled separately. See the [third-party notices](docs/THIRD_PARTY_NOTICES.md) for dependency terms.
+The software is licensed under the [Apache License, Version 2.0](LICENSE). [Vibely India branding rights](docs/BRANDING.md) are governed separately. See the [third-party notices](docs/THIRD_PARTY_NOTICES.md) for dependency terms.

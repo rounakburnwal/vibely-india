@@ -22,6 +22,6 @@ The source archive does not vendor these libraries. [Android Runtime Notices](AN
 
 Before distributing binaries, retain the applicable upstream license and notice files, check the provider terms, and repeat the review if the resolved graph changes. This source inventory does not replace a compiled APK's notices or cover transitive build tools or the Android SDK itself.
 
-## Project License Decision
+## Project License
 
-The project license is pending maintainer approval. The notices above describe the applicable terms of third-party tooling and dependencies.
+The software is licensed under the [Apache License, Version 2.0](../LICENSE). The notices above describe the applicable terms of third-party tooling and dependencies.

@@ -6,4 +6,4 @@
 4. Never add production configuration, screenshots with real profiles or messages, logs, keystores, service-account files, `local.properties`, or compiled APKs.
 5. Send suspected vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
-The project license is pending maintainer approval. Agree on contribution terms with the maintainer before accepting external code.
+The software is licensed under the [Apache License, Version 2.0](LICENSE). Agree on contribution terms with the maintainer before accepting external code.

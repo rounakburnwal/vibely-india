@@ -1,6 +1,6 @@
 # Vibely India Branding
 
-The Vibely India name identifies this project. The name, logos, and other brand identifiers are separate from the software. This archive grants no trademark or branding rights. A future software license must leave those rights to a separate written grant from the relevant rights holder.
+The Vibely India name identifies this project. The name, logos, and other brand identifiers are governed separately from the [Apache 2.0 software license](../LICENSE). Section 6 describes the license's limited trademark permissions. Any broader branding grant comes from the relevant rights holder.
 
 ## Artwork Inventory
 
@@ -11,4 +11,4 @@ The Vibely India name identifies this project. The name, logos, and other brand 
 | `admin/includes/panel.php` | Original interface symbols for the existing sign-in controls. |
 | `docs/screenshots/*.png` | Original interface wireframes drawn from basic shapes, with no profiles, conversations, brand marks, screenshots, stock images, or third-party artwork. |
 
-The prior branding artwork and demo captures are excluded. These notes record provenance and do not assign a software or artwork license.
+The prior branding artwork and demo captures are excluded. This inventory records artwork provenance.
