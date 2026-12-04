@@ -14,11 +14,11 @@ Vibely India is a full-stack 18+ dating platform with a native Android client, a
 
 ## Interface previews
 
-Original wireframes illustrate the discovery, messaging and administration screens.
+Screenshots from a local Vibely demo with synthetic accounts and messages. Discover and Chat show the mobile web interface.
 
-<img src="docs/screenshots/discover.png" alt="Discovery screen wireframe" width="190"> <img src="docs/screenshots/chat.png" alt="Messaging screen wireframe" width="190">
+<a href="docs/screenshots/discover.png"><img src="docs/screenshots/discover.png" alt="Vibely Discover on mobile web, showing a fictional demo profile" width="240"></a> <a href="docs/screenshots/chat.png"><img src="docs/screenshots/chat.png" alt="Vibely Chat on mobile web, showing a sample conversation" width="240"></a>
 
-<img src="docs/screenshots/admin.png" alt="Administration dashboard wireframe" width="640">
+<a href="docs/screenshots/admin.png"><img src="docs/screenshots/admin.png" alt="Vibely administration dashboard with synthetic demo metrics" width="800"></a>
 
 ## Stack
 

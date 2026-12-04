@@ -5,7 +5,7 @@ These notices describe third-party materials. They do not license the Vibely Ind
 ## Included Tooling and Artwork
 
 - The bundled Gradle 9.0.0 wrapper JAR is the upstream artifact. Its SHA-256 matched [Gradle's published wrapper checksum](https://services.gradle.org/distributions/gradle-9.0.0-wrapper.jar.sha256), and the Gradle binary distribution checksum is pinned in the wrapper properties. The wrapper JAR contains `META-INF/LICENSE`; see [Gradle's license](https://github.com/gradle/gradle/blob/master/LICENSE).
-- Web and Android graphics and the README wireframes use original neutral artwork created for this release. [Branding rights are separate from the software](BRANDING.md).
+- Web and Android graphics use original neutral artwork. The README screenshots use synthetic demo data and an original generated portrait. [Branding rights are separate from the software](BRANDING.md).
 
 ## Downloaded Android Dependencies
 
